@@ -100,3 +100,12 @@ else:
         rate = latest.loc[cur, "rate"]
         print(f"{cur:<9}{rate:>16}{latest.loc[cur, 'rate_date']:>13}"
               f"{total_sales * rate:>20,.2f}{total_profit * rate:>18,.2f}")
+
+    # Warning note: the rate date(s) actually used above, so readers know
+    # these are today's-style rates, not the rates on each order date
+    used = latest.reindex(CURRENCIES).dropna(subset=["rate"])
+    rate_dates = ", ".join(sorted(used["rate_date"].astype(str).unique()))
+    if rate_dates:
+        print(f"\nIndicative only: all sales and profit converted at {rate_dates} rates "
+              f"from the Frankfurter API, not at the rates on each "
+              f"transaction date. Not for financial reporting.")
