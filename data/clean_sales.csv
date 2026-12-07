@@ -1,0 +1,141 @@
+order_id,order_date,region,product,category,quantity,unit_price,sales,salesperson,review_flag
+ORD-1105,20/01/2026,South,Throw Pillow,Decor,10,18.00,180.00,Elena Rossi,#3 Date not in YYYY-MM-DD format
+ORD-1095,2026-06-27,South,Storage Box,Storage,3,12.50,37.50,Ben Carter,
+ORD-1058,April 11 2026,West,Office Chair,Furniture,4,149.00,596.00,Aiko Tanaka,#3 Date not in YYYY-MM-DD format
+ORD-1134,14/04/2026,North,Office Chair,Furniture,7,149.00,1043.00,Aiko Tanaka,#3 Date not in YYYY-MM-DD format
+ORD-1099,2026-03-19,East,Wall Clock,Decor,10,29.00,290.00,Aiko Tanaka,
+ORD-1111,2026-01-01,South,Office Chair,Furniture,1,149.00,149.00,Aiko Tanaka,
+ORD-1067,2026-01-07,South,Bookshelf,Furniture,4,89.00,356.00,Chloe Martin,
+ORD-1015,2026-01-05,East,Storage Box,Storage,12,12.50,150.00,Ben Carter,
+ORD-1022,26/04/2026,West,Wall Shelf,Storage,9,34.00,306.00,Ben Carter,#3 Date not in YYYY-MM-DD format
+ORD-1060,09/04/2026,East,Bookshelf,Furniture,7,89.00,623.00,David Okafor,#4 Date can be read as day/month or month/day
+ORD-1044,05/26/2026,South,Desk Lamp,Lighting,2,24.00,48.00,David Okafor,#3 Date not in YYYY-MM-DD format
+ORD-1120,12/01/2026,South,Wall Shelf,Storage,8,34.00,272.00,Chloe Martin,#4 Date can be read as day/month or month/day
+ORD-1057,2026-04-21,West,Throw Pillow,Decor,2,18.00,36.00,Ben Carter,
+ORD-1080,2026-01-21,North,Desk Lamp,Lighting,4,24.00,96.00,David Okafor,
+ORD-1041,2026-04-09,South,Desk Lamp,Lighting,3,24.00,72.00,David Okafor,
+ORD-1086,January 14 2026,West,Floor Lamp,Lighting,6,59.00,354.00,David Okafor,#3 Date not in YYYY-MM-DD format
+ORD-1108,04/22/2026,East,Bookshelf,Furniture,3,89.00,267.00,Chloe Martin,#3 Date not in YYYY-MM-DD format
+ORD-1083,06/07/2026,East,Wall Shelf,Storage,5,34.00,170.00,Aiko Tanaka,#4 Date can be read as day/month or month/day
+ORD-1030,02/22/2026,South,Throw Pillow,Decor,7,18.00,126.00,Chloe Martin,#3 Date not in YYYY-MM-DD format
+ORD-1104,17/05/2026,South,Desk Lamp,Lighting,7,24.00,1680.00,Ben Carter,#3 Date not in YYYY-MM-DD format; #8 Sales does not equal quantity x unit price
+ORD-1072,2026-05-15,East,Wall Clock,Decor,11,29.00,319.00,,#12 Missing salesperson
+ORD-1091,01/22/2026,North,Wall Clock,Decor,11,29.00,319.00,Chloe Martin,#2 Order ID used for two different orders; #3 Date not in YYYY-MM-DD format
+ORD-1006,2026-01-17,East,Wall Clock,Decor,11,29.00,319.00,Aiko Tanaka,
+ORD-1063,2026-06-23,South,Storage Box,Storage,7,12.50,87.50,Aiko Tanaka,
+ORD-1040,2026-01-09,East,Wall Shelf,Storage,5,34.00,170.00,,#12 Missing salesperson
+ORD-1139,2026-04-06,North,Wall Shelf,Storage,10,34.00,340.00,David Okafor,
+ORD-1119,2026-03-09,South,Bookshelf,Furniture,3,89.00,267.00,Elena Rossi,
+ORD-1053,2026-06-10,North,Throw Pillow,Decor,10,18.00,180.00,Aiko Tanaka,
+ORD-1047,2026-04-03,East,Bookshelf,Furniture,5,89.00,445.00,Chloe Martin,
+ORD-1114,March 9 2026,North,Wall Shelf,Storage,10,34.00,340.00,Elena Rossi,#3 Date not in YYYY-MM-DD format
+ORD-1131,February 26 2026,West,Office Chair,Furniture,11,149.00,1639.00,Ben Carter,#3 Date not in YYYY-MM-DD format
+ORD-1031,2026-03-01,West,Desk Lamp,Lighting,9,24.00,216.00,Elena Rossi,#2 Order ID used for two different orders
+ORD-1010,2026-02-27,East,Throw Pillow,Decor,11,18.00,198.00,David Okafor,
+ORD-1132,12/02/2026,West,Storage Box,Storage,11,12.50,137.50,Ben Carter,#4 Date can be read as day/month or month/day
+ORD-1090,2026-04-17,East,Office Chair,Furniture,12,149.00,1788.00,Ben Carter,
+ORD-1069,2026-05-05,North,Throw Pillow,Decor,12,18.00,216.00,Chloe Martin,
+ORD-1029,2026-02-22,North,Wall Shelf,Storage,8,34.00,272.00,Ben Carter,
+ORD-1026,11/01/2026,West,Desk Lamp,Lighting,5,24.00,120.00,Aiko Tanaka,#4 Date can be read as day/month or month/day
+ORD-1117,09/05/2026,South,Bookshelf,Furniture,4,89.00,356.00,David Okafor,#4 Date can be read as day/month or month/day
+ORD-1115,2026-04-01,North,Wall Clock,Decor,9,29.00,261.00,Elena Rossi,
+ORD-1068,2026-04-20,South,Throw Pillow,Decor,1,18.00,18.00,Elena Rossi,
+ORD-1034,06/03/2026,North,Floor Lamp,Lighting,2,59.00,118.00,David Okafor,#4 Date can be read as day/month or month/day
+ORD-1050,2026-02-07,North,Storage Box,Storage,3,12.50,37.50,Elena Rossi,
+ORD-1031,2026-02-04,East,Office Chair,Furniture,3,149.00,447.00,David Okafor,#2 Order ID used for two different orders
+ORD-1004,2026-05-21,North,Desk Lamp,Lighting,8,24.00,192.00,Elena Rossi,
+ORD-1127,June 22 2026,South,Wall Shelf,Storage,7,34.00,238.00,David Okafor,#3 Date not in YYYY-MM-DD format
+ORD-1042,2026-06-08,South,Throw Pillow,Decor,12,18.00,216.00,David Okafor,
+ORD-1129,2026-03-17,West,Office Chair,Furniture,2,149.00,298.00,Elena Rossi,
+ORD-1128,06/02/2026,South,Wall Shelf,Storage,9,34.00,306.00,Ben Carter,#4 Date can be read as day/month or month/day
+ORD-1066,2026-03-08,East,Throw Pillow,Decor,7,18.00,126.00,Ben Carter,
+ORD-1021,January 26 2026,West,Throw Pillow,Decor,-3,18.00,-54.00,Ben Carter,#3 Date not in YYYY-MM-DD format; #10 Negative quantity
+ORD-1003,01/18/2026,East,Office Chair,Furniture,10,149.00,1490.00,Chloe Martin,#3 Date not in YYYY-MM-DD format
+ORD-1116,2026-03-06,South,Desk Lamp,Lighting,8,24.00,192.00,Ben Carter,
+ORD-1103,28/02/2026,East,Storage Box,Storage,1,12.50,12.50,Elena Rossi,#3 Date not in YYYY-MM-DD format
+ORD-1062,2026-02-05,North,Floor Lamp,Lighting,1,59.00,59.00,Aiko Tanaka,
+ORD-1056,2026-03-16,South,Wall Clock,Decor,5,29.00,145.00,Chloe Martin,
+ORD-1125,19/05/2026,West,Bookshelf,Furniture,11,89.00,979.00,Aiko Tanaka,#3 Date not in YYYY-MM-DD format
+ORD-1126,2026-01-14,West,Office Chair,Furniture,7,149.00,1043.00,David Okafor,
+ORD-1036,2026-02-10,South,Wall Shelf,Storage,5,34.00,170.00,Aiko Tanaka,
+ORD-1020,2026-04-21,North,Throw Pillow,Decor,4,18.00,72.00,David Okafor,
+ORD-1051,2026-06-12,West,Desk Lamp,Lighting,8,24.00,192.00,David Okafor,
+ORD-1018,2026-05-16,North,Storage Box,Storage,4,12.50,50.00,Elena Rossi,
+ORD-1048,April 9 2026,North,Wall Clock,Decor,9,29.00,261.00,Chloe Martin,#3 Date not in YYYY-MM-DD format
+ORD-1002,03/02/2026,North,Bookshelf,Furniture,10,89.00,890.00,Aiko Tanaka,#4 Date can be read as day/month or month/day
+ORD-1098,01/21/2026,West,Floor Lamp,Lighting,9,59.00,531.00,David Okafor,#3 Date not in YYYY-MM-DD format
+ORD-1136,02/06/2026,East,Bookshelf,Furniture,9,89.00,801.00,Ben Carter,#4 Date can be read as day/month or month/day
+ORD-1005,2026-04-12,South,Bookshelf,Furniture,8,89.00,712.00,Chloe Martin,
+ORD-1024,2026-05-11,West,Desk Lamp,Lighting,6,24.00,144.00,David Okafor,
+ORD-1013,2026-02-15,East,Desk Lamp,Lighting,9,24.00,2160.00,Aiko Tanaka,#8 Sales does not equal quantity x unit price
+ORD-1023,17/01/2026,South,Bookshelf,Furniture,4,89.00,356.00,Aiko Tanaka,#3 Date not in YYYY-MM-DD format
+ORD-1059,03/09/2026,South,Throw Pillow,Decor,12,18.00,2160.00,Elena Rossi,#4 Date can be read as day/month or month/day; #8 Sales does not equal quantity x unit price
+ORD-1089,23/01/2026,South,Bookshelf,Furniture,10,89.00,890.00,Ben Carter,#3 Date not in YYYY-MM-DD format
+ORD-1028,03/18/2026,South,Office Chair,Furniture,7,149.00,1043.00,David Okafor,#3 Date not in YYYY-MM-DD format
+ORD-1011,2026-02-22,West,Office Chair,Furniture,1,149.00,149.00,Ben Carter,
+ORD-1077,09/01/2026,South,Throw Pillow,Decor,12,18.00,216.00,David Okafor,#4 Date can be read as day/month or month/day
+ORD-1019,2026-03-12,North,Wall Clock,Decor,4,29.00,116.00,David Okafor,
+ORD-1081,2026-01-02,South,Wall Shelf,Storage,3,34.00,102.00,David Okafor,
+ORD-1049,2026-05-07,North,Desk Lamp,Lighting,2,24.00,48.00,Elena Rossi,
+ORD-1079,2026-02-08,East,Bookshelf,Furniture,7,89.00,623.00,Chloe Martin,
+ORD-1096,02/11/2026,East,Office Chair,Furniture,8,149.00,1192.00,Ben Carter,#4 Date can be read as day/month or month/day
+ORD-1118,April 26 2026,North,Wall Shelf,Storage,12,34.00,408.00,Aiko Tanaka,#3 Date not in YYYY-MM-DD format
+ORD-1008,21/03/2026,West,Throw Pillow,Decor,6,18.00,108.00,Aiko Tanaka,#3 Date not in YYYY-MM-DD format
+ORD-1085,2026-06-10,North,Wall Shelf,Storage,1,34.00,34.00,Chloe Martin,
+ORD-1078,08/06/2026,North,Storage Box,Storage,-1,12.50,-12.50,Chloe Martin,#4 Date can be read as day/month or month/day; #10 Negative quantity
+ORD-1061,2026-01-05,West,Wall Clock,Decor,9,29.00,261.00,David Okafor,
+ORD-1110,January 14 2026,South,Storage Box,Storage,7,12.50,87.50,Elena Rossi,#3 Date not in YYYY-MM-DD format
+ORD-1113,January 28 2026,North,Wall Clock,Decor,11,29.00,319.00,Ben Carter,#3 Date not in YYYY-MM-DD format
+ORD-1001,2026-03-05,North,Floor Lamp,Lighting,1,59.00,59.00,Elena Rossi,
+ORD-1097,2026-03-02,West,Storage Box,Storage,7,12.50,87.50,Ben Carter,
+ORD-1007,11/03/2026,West,Wall Clock,Decor,5,29.00,145.00,David Okafor,#4 Date can be read as day/month or month/day
+ORD-1074,2026-03-10,North,Bookshelf,Furniture,8,89.00,712.00,David Okafor,
+ORD-1070,2026-03-07,West,Storage Box,Storage,7,12.50,87.50,Chloe Martin,
+ORD-1100,05/22/2026,North,Bookshelf,Furniture,7,89.00,623.00,David Okafor,#3 Date not in YYYY-MM-DD format
+ORD-1071,2026-01-09,West,Bookshelf,Furniture,5,89.00,445.00,David Okafor,
+ORD-1093,2026-02-26,North,Office Chair,Furniture,6,149.00,894.00,Aiko Tanaka,
+ORD-1123,04/02/2026,North,Bookshelf,Furniture,8,89.00,712.00,Aiko Tanaka,#4 Date can be read as day/month or month/day
+ORD-1101,20/02/2026,North,Desk Lamp,Lighting,5,24.00,120.00,Aiko Tanaka,#3 Date not in YYYY-MM-DD format
+ORD-1012,02/23/2026,North,Throw Pillow,Decor,7,18.00,126.00,Aiko Tanaka,#3 Date not in YYYY-MM-DD format
+ORD-1082,04/01/2026,East,Desk Lamp,Lighting,3,24.00,72.00,Aiko Tanaka,#4 Date can be read as day/month or month/day
+ORD-1076,2026-05-07,South,Throw Pillow,Decor,9,18.00,162.00,Elena Rossi,
+ORD-1017,05/18/2026,East,Bookshelf,Furniture,4,89.00,356.00,Ben Carter,#3 Date not in YYYY-MM-DD format
+ORD-1039,2026-02-02,West,Storage Box,Storage,12,12.50,150.00,Chloe Martin,
+ORD-1091,2026-04-22,West,Desk Lamp,Lighting,8,24.00,192.00,Ben Carter,#2 Order ID used for two different orders
+ORD-1140,2026-04-22,East,Desk Lamp,Lighting,12,24.00,288.00,Chloe Martin,
+ORD-1137,January 22 2026,East,Wall Clock,Decor,9,29.00,261.00,Aiko Tanaka,#3 Date not in YYYY-MM-DD format
+ORD-1016,05/03/2026,North,Floor Lamp,Lighting,5,59.00,295.00,Elena Rossi,#4 Date can be read as day/month or month/day
+ORD-1102,2026-03-19,East,Wall Clock,Decor,1,29.00,29.00,Ben Carter,
+ORD-1124,February 17 2026,East,Desk Lamp,Lighting,7,24.00,168.00,Aiko Tanaka,#3 Date not in YYYY-MM-DD format
+ORD-1084,2026-01-14,West,Office Chair,Furniture,2,149.00,298.00,Ben Carter,
+ORD-1027,2026-01-15,South,Storage Box,Storage,9,12.50,112.50,David Okafor,
+ORD-1045,18/06/2026,West,Desk Lamp,Lighting,2,24.00,48.00,Elena Rossi,#3 Date not in YYYY-MM-DD format
+ORD-1121,2026-06-08,East,Office Chair,Furniture,4,149.00,596.00,Chloe Martin,
+ORD-1133,09/02/2026,East,Office Chair,Furniture,12,149.00,1788.00,Chloe Martin,#4 Date can be read as day/month or month/day
+ORD-1035,2026-03-20,South,Office Chair,Furniture,3,149.00,447.00,Ben Carter,
+ORD-1130,2026-04-02,West,Wall Shelf,Storage,2,34.00,68.00,Ben Carter,
+ORD-1043,01/27/2026,West,Office Chair,Furniture,9,149.00,1341.00,Elena Rossi,#3 Date not in YYYY-MM-DD format
+ORD-1052,2026-04-11,East,Wall Shelf,Storage,,34.00,238.00,Aiko Tanaka,#11 Missing quantity
+ORD-1064,2026-02-13,North,Storage Box,Storage,5,12.50,62.50,Chloe Martin,
+ORD-1106,2026-05-10,North,Desk Lamp,Lighting,7,24.00,168.00,David Okafor,
+ORD-1046,2026-06-24,North,Bookshelf,Furniture,5000,89.00,445000.00,Ben Carter,#9 Extreme quantity (100 or more units)
+ORD-1038,2026-02-11,South,Wall Shelf,Storage,3,34.00,102.00,Aiko Tanaka,
+ORD-1075,2026-02-16,East,Office Chair,Furniture,6,149.00,894.00,Chloe Martin,
+ORD-1014,2026-02-20,East,Wall Shelf,Storage,2,34.00,68.00,David Okafor,
+ORD-1065,2026-02-18,West,Storage Box,Storage,11,12.50,137.50,David Okafor,
+ORD-1109,February 24 2026,South,Wall Shelf,Storage,7,34.00,238.00,Elena Rossi,#3 Date not in YYYY-MM-DD format
+ORD-1138,2026-05-04,South,Wall Clock,Decor,1,29.00,29.00,David Okafor,
+ORD-1112,2026-01-24,East,Floor Lamp,Lighting,12,59.00,708.00,David Okafor,
+ORD-1073,2026-01-09,North,Wall Shelf,Storage,10,34.00,340.00,Aiko Tanaka,
+ORD-1054,2026-01-09,East,Office Chair,Furniture,5,149.00,745.00,David Okafor,
+ORD-1135,02/17/2026,North,Bookshelf,Furniture,11,89.00,979.00,Chloe Martin,#3 Date not in YYYY-MM-DD format
+ORD-1122,February 9 2026,North,Floor Lamp,Lighting,3,59.00,177.00,Ben Carter,#3 Date not in YYYY-MM-DD format
+ORD-1088,2026-01-04,South,Office Chair,Furniture,1,149.00,149.00,David Okafor,
+ORD-1094,2026-01-21,East,Floor Lamp,Lighting,7,59.00,413.00,Ben Carter,
+ORD-1025,2026-05-05,North,Office Chair,Furniture,3,149.00,447.00,Ben Carter,
+ORD-1087,02/21/2026,West,Wall Shelf,Storage,3,34.00,102.00,Ben Carter,#3 Date not in YYYY-MM-DD format
+ORD-1033,2026-04-05,West,Wall Shelf,Storage,12,34.00,408.00,Ben Carter,
+ORD-1107,2026-01-09,North,Wall Shelf,Storage,12,34.00,408.00,Chloe Martin,
+ORD-1055,04/01/2026,West,Bookshelf,Furniture,1,89.00,89.00,David Okafor,#4 Date can be read as day/month or month/day
+ORD-1009,2026-04-02,East,Bookshelf,Furniture,8,89.00,712.00,Aiko Tanaka,
+ORD-1037,2026-02-17,West,Throw Pillow,Decor,9,18.00,162.00,David Okafor,

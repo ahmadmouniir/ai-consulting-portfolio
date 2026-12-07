@@ -1,0 +1,213 @@
+source_line,order_id,action,column,old_value,new_value,reason
+30,ORD-1111,removed,(whole row),,,#1 Exact duplicate of an earlier row (all columns identical)
+42,ORD-1067,removed,(whole row),,,#1 Exact duplicate of an earlier row (all columns identical)
+92,ORD-1129,removed,(whole row),,,#1 Exact duplicate of an earlier row (all columns identical)
+93,ORD-1067,removed,(whole row),,,#1 Exact duplicate of an earlier row (all columns identical)
+102,ORD-1006,removed,(whole row),,,#1 Exact duplicate of an earlier row (all columns identical)
+110,ORD-1041,removed,(whole row),,,#1 Exact duplicate of an earlier row (all columns identical)
+3,ORD-1095,changed,region,south ,South,#5 Standardised region name
+4,ORD-1058,changed,region,West ,West,#5 Standardised region name
+5,ORD-1134,changed,region,NORTH ,North,#5 Standardised region name
+7,ORD-1111,changed,region,south ,South,#5 Standardised region name
+8,ORD-1067,changed,region,south ,South,#5 Standardised region name
+9,ORD-1015,changed,region,EAST,East,#5 Standardised region name
+10,ORD-1022,changed,region,west,West,#5 Standardised region name
+13,ORD-1120,changed,region,south ,South,#5 Standardised region name
+14,ORD-1057,changed,region,west,West,#5 Standardised region name
+18,ORD-1108,changed,region,east,East,#5 Standardised region name
+19,ORD-1083,changed,region,east,East,#5 Standardised region name
+20,ORD-1030,changed,region,S,South,#5 Standardised region name
+22,ORD-1072,changed,region,EAST,East,#5 Standardised region name
+23,ORD-1091,changed,region,N,North,#5 Standardised region name
+25,ORD-1063,changed,region,S,South,#5 Standardised region name
+26,ORD-1040,changed,region,EAST,East,#5 Standardised region name
+27,ORD-1139,changed,region,north,North,#5 Standardised region name
+28,ORD-1119,changed,region,south ,South,#5 Standardised region name
+29,ORD-1053,changed,region,N,North,#5 Standardised region name
+32,ORD-1114,changed,region,NORTH ,North,#5 Standardised region name
+34,ORD-1031,changed,region,West ,West,#5 Standardised region name
+35,ORD-1010,changed,region,EAST,East,#5 Standardised region name
+36,ORD-1132,changed,region,West ,West,#5 Standardised region name
+38,ORD-1069,changed,region,north,North,#5 Standardised region name
+39,ORD-1029,changed,region,north,North,#5 Standardised region name
+41,ORD-1117,changed,region,south ,South,#5 Standardised region name
+43,ORD-1115,changed,region,NORTH ,North,#5 Standardised region name
+44,ORD-1068,changed,region,south ,South,#5 Standardised region name
+45,ORD-1034,changed,region,north,North,#5 Standardised region name
+46,ORD-1050,changed,region,north,North,#5 Standardised region name
+49,ORD-1127,changed,region,S,South,#5 Standardised region name
+50,ORD-1042,changed,region,S,South,#5 Standardised region name
+52,ORD-1128,changed,region,S,South,#5 Standardised region name
+53,ORD-1066,changed,region,EAST,East,#5 Standardised region name
+54,ORD-1021,changed,region,West ,West,#5 Standardised region name
+55,ORD-1003,changed,region,east,East,#5 Standardised region name
+56,ORD-1116,changed,region,south ,South,#5 Standardised region name
+57,ORD-1103,changed,region,east,East,#5 Standardised region name
+58,ORD-1062,changed,region,N,North,#5 Standardised region name
+61,ORD-1126,changed,region,west,West,#5 Standardised region name
+62,ORD-1036,changed,region,south ,South,#5 Standardised region name
+64,ORD-1051,changed,region,West ,West,#5 Standardised region name
+66,ORD-1048,changed,region,north,North,#5 Standardised region name
+68,ORD-1098,changed,region,west,West,#5 Standardised region name
+70,ORD-1005,changed,region,S,South,#5 Standardised region name
+72,ORD-1013,changed,region,EAST,East,#5 Standardised region name
+73,ORD-1023,changed,region,south ,South,#5 Standardised region name
+75,ORD-1089,changed,region,S,South,#5 Standardised region name
+76,ORD-1028,changed,region,south ,South,#5 Standardised region name
+77,ORD-1011,changed,region,west,West,#5 Standardised region name
+79,ORD-1019,changed,region,north,North,#5 Standardised region name
+81,ORD-1049,changed,region,N,North,#5 Standardised region name
+82,ORD-1079,changed,region,EAST,East,#5 Standardised region name
+83,ORD-1096,changed,region,east,East,#5 Standardised region name
+84,ORD-1118,changed,region,NORTH ,North,#5 Standardised region name
+85,ORD-1008,changed,region,West ,West,#5 Standardised region name
+86,ORD-1085,changed,region,NORTH ,North,#5 Standardised region name
+87,ORD-1078,changed,region,NORTH ,North,#5 Standardised region name
+88,ORD-1061,changed,region,west,West,#5 Standardised region name
+89,ORD-1110,changed,region,S,South,#5 Standardised region name
+90,ORD-1113,changed,region,NORTH ,North,#5 Standardised region name
+95,ORD-1007,changed,region,west,West,#5 Standardised region name
+101,ORD-1123,changed,region,NORTH ,North,#5 Standardised region name
+104,ORD-1012,changed,region,N,North,#5 Standardised region name
+107,ORD-1017,changed,region,EAST,East,#5 Standardised region name
+108,ORD-1039,changed,region,west,West,#5 Standardised region name
+111,ORD-1140,changed,region,EAST,East,#5 Standardised region name
+113,ORD-1016,changed,region,NORTH ,North,#5 Standardised region name
+114,ORD-1102,changed,region,EAST,East,#5 Standardised region name
+115,ORD-1124,changed,region,east,East,#5 Standardised region name
+116,ORD-1084,changed,region,west,West,#5 Standardised region name
+117,ORD-1027,changed,region,S,South,#5 Standardised region name
+118,ORD-1045,changed,region,West ,West,#5 Standardised region name
+119,ORD-1121,changed,region,east,East,#5 Standardised region name
+120,ORD-1133,changed,region,east,East,#5 Standardised region name
+122,ORD-1130,changed,region,West ,West,#5 Standardised region name
+123,ORD-1043,changed,region,west,West,#5 Standardised region name
+126,ORD-1106,changed,region,N,North,#5 Standardised region name
+127,ORD-1046,changed,region,NORTH ,North,#5 Standardised region name
+128,ORD-1038,changed,region,south ,South,#5 Standardised region name
+129,ORD-1075,changed,region,EAST,East,#5 Standardised region name
+130,ORD-1014,changed,region,east,East,#5 Standardised region name
+131,ORD-1065,changed,region,west,West,#5 Standardised region name
+132,ORD-1109,changed,region,south ,South,#5 Standardised region name
+135,ORD-1073,changed,region,NORTH ,North,#5 Standardised region name
+136,ORD-1054,changed,region,EAST,East,#5 Standardised region name
+138,ORD-1122,changed,region,north,North,#5 Standardised region name
+139,ORD-1088,changed,region,south ,South,#5 Standardised region name
+140,ORD-1094,changed,region,EAST,East,#5 Standardised region name
+141,ORD-1025,changed,region,N,North,#5 Standardised region name
+143,ORD-1033,changed,region,west,West,#5 Standardised region name
+145,ORD-1055,changed,region,west,West,#5 Standardised region name
+11,ORD-1060,changed,product,BOOKSHELF,Bookshelf,#6 Standardised product name (spaces and capitals)
+12,ORD-1044,changed,product,DESK LAMP,Desk Lamp,#6 Standardised product name (spaces and capitals)
+14,ORD-1057,changed,product,THROW PILLOW,Throw Pillow,#6 Standardised product name (spaces and capitals)
+16,ORD-1041,changed,product,DESK LAMP,Desk Lamp,#6 Standardised product name (spaces and capitals)
+18,ORD-1108,changed,product,BOOKSHELF,Bookshelf,#6 Standardised product name (spaces and capitals)
+21,ORD-1104,changed,product,DESK LAMP,Desk Lamp,#6 Standardised product name (spaces and capitals)
+22,ORD-1072,changed,product,wall clock  ,Wall Clock,#6 Standardised product name (spaces and capitals)
+31,ORD-1047,changed,product,bookshelf  ,Bookshelf,#6 Standardised product name (spaces and capitals)
+33,ORD-1131,changed,product,OFFICE CHAIR,Office Chair,#6 Standardised product name (spaces and capitals)
+39,ORD-1029,changed,product,WALL SHELF,Wall Shelf,#6 Standardised product name (spaces and capitals)
+52,ORD-1128,changed,product,WALL SHELF,Wall Shelf,#6 Standardised product name (spaces and capitals)
+56,ORD-1116,changed,product,desk lamp  ,Desk Lamp,#6 Standardised product name (spaces and capitals)
+70,ORD-1005,changed,product,bookshelf  ,Bookshelf,#6 Standardised product name (spaces and capitals)
+72,ORD-1013,changed,product,DESK LAMP,Desk Lamp,#6 Standardised product name (spaces and capitals)
+84,ORD-1118,changed,product,WALL SHELF,Wall Shelf,#6 Standardised product name (spaces and capitals)
+88,ORD-1061,changed,product,wall clock  ,Wall Clock,#6 Standardised product name (spaces and capitals)
+90,ORD-1113,changed,product,wall clock  ,Wall Clock,#6 Standardised product name (spaces and capitals)
+95,ORD-1007,changed,product,wall clock  ,Wall Clock,#6 Standardised product name (spaces and capitals)
+96,ORD-1074,changed,product,BOOKSHELF,Bookshelf,#6 Standardised product name (spaces and capitals)
+98,ORD-1100,changed,product,BOOKSHELF,Bookshelf,#6 Standardised product name (spaces and capitals)
+106,ORD-1076,changed,product,throw pillow  ,Throw Pillow,#6 Standardised product name (spaces and capitals)
+109,ORD-1091,changed,product,DESK LAMP,Desk Lamp,#6 Standardised product name (spaces and capitals)
+111,ORD-1140,changed,product,desk lamp  ,Desk Lamp,#6 Standardised product name (spaces and capitals)
+115,ORD-1124,changed,product,DESK LAMP,Desk Lamp,#6 Standardised product name (spaces and capitals)
+131,ORD-1065,changed,product,storage box  ,Storage Box,#6 Standardised product name (spaces and capitals)
+140,ORD-1094,changed,product,FLOOR LAMP,Floor Lamp,#6 Standardised product name (spaces and capitals)
+143,ORD-1033,changed,product,wall shelf  ,Wall Shelf,#6 Standardised product name (spaces and capitals)
+3,ORD-1095,changed,unit_price,$12.50,12.50,#7 Removed $ sign so price is a number
+5,ORD-1134,changed,unit_price,$149.00,149.00,#7 Removed $ sign so price is a number
+10,ORD-1022,changed,unit_price,$34.00,34.00,#7 Removed $ sign so price is a number
+22,ORD-1072,changed,unit_price,$29.00,29.00,#7 Removed $ sign so price is a number
+25,ORD-1063,changed,unit_price,$12.50,12.50,#7 Removed $ sign so price is a number
+37,ORD-1090,changed,unit_price,$149.00,149.00,#7 Removed $ sign so price is a number
+45,ORD-1034,changed,unit_price,$59.00,59.00,#7 Removed $ sign so price is a number
+53,ORD-1066,changed,unit_price,$18.00,18.00,#7 Removed $ sign so price is a number
+62,ORD-1036,changed,unit_price,$34.00,34.00,#7 Removed $ sign so price is a number
+99,ORD-1071,changed,unit_price,$89.00,89.00,#7 Removed $ sign so price is a number
+101,ORD-1123,changed,unit_price,$89.00,89.00,#7 Removed $ sign so price is a number
+108,ORD-1039,changed,unit_price,$12.50,12.50,#7 Removed $ sign so price is a number
+126,ORD-1106,changed,unit_price,$24.00,24.00,#7 Removed $ sign so price is a number
+128,ORD-1038,changed,unit_price,$34.00,34.00,#7 Removed $ sign so price is a number
+131,ORD-1065,changed,unit_price,$12.50,12.50,#7 Removed $ sign so price is a number
+140,ORD-1094,changed,unit_price,$59.00,59.00,#7 Removed $ sign so price is a number
+2,ORD-1105,flagged,order_date,20/01/2026,,#3 Date not in YYYY-MM-DD format
+4,ORD-1058,flagged,order_date,April 11 2026,,#3 Date not in YYYY-MM-DD format
+5,ORD-1134,flagged,order_date,14/04/2026,,#3 Date not in YYYY-MM-DD format
+10,ORD-1022,flagged,order_date,26/04/2026,,#3 Date not in YYYY-MM-DD format
+11,ORD-1060,flagged,order_date,09/04/2026,,#4 Date can be read as day/month or month/day
+12,ORD-1044,flagged,order_date,05/26/2026,,#3 Date not in YYYY-MM-DD format
+13,ORD-1120,flagged,order_date,12/01/2026,,#4 Date can be read as day/month or month/day
+17,ORD-1086,flagged,order_date,January 14 2026,,#3 Date not in YYYY-MM-DD format
+18,ORD-1108,flagged,order_date,04/22/2026,,#3 Date not in YYYY-MM-DD format
+19,ORD-1083,flagged,order_date,06/07/2026,,#4 Date can be read as day/month or month/day
+20,ORD-1030,flagged,order_date,02/22/2026,,#3 Date not in YYYY-MM-DD format
+21,ORD-1104,flagged,order_date,17/05/2026,,#3 Date not in YYYY-MM-DD format
+21,ORD-1104,flagged,sales,1680.00,,#8 Sales does not equal quantity x unit price
+22,ORD-1072,flagged,salesperson,,,#12 Missing salesperson
+23,ORD-1091,flagged,order_id,ORD-1091,,#2 Order ID used for two different orders
+23,ORD-1091,flagged,order_date,01/22/2026,,#3 Date not in YYYY-MM-DD format
+26,ORD-1040,flagged,salesperson,,,#12 Missing salesperson
+32,ORD-1114,flagged,order_date,March 9 2026,,#3 Date not in YYYY-MM-DD format
+33,ORD-1131,flagged,order_date,February 26 2026,,#3 Date not in YYYY-MM-DD format
+34,ORD-1031,flagged,order_id,ORD-1031,,#2 Order ID used for two different orders
+36,ORD-1132,flagged,order_date,12/02/2026,,#4 Date can be read as day/month or month/day
+40,ORD-1026,flagged,order_date,11/01/2026,,#4 Date can be read as day/month or month/day
+41,ORD-1117,flagged,order_date,09/05/2026,,#4 Date can be read as day/month or month/day
+45,ORD-1034,flagged,order_date,06/03/2026,,#4 Date can be read as day/month or month/day
+47,ORD-1031,flagged,order_id,ORD-1031,,#2 Order ID used for two different orders
+49,ORD-1127,flagged,order_date,June 22 2026,,#3 Date not in YYYY-MM-DD format
+52,ORD-1128,flagged,order_date,06/02/2026,,#4 Date can be read as day/month or month/day
+54,ORD-1021,flagged,order_date,January 26 2026,,#3 Date not in YYYY-MM-DD format
+54,ORD-1021,flagged,quantity,-3,,#10 Negative quantity
+55,ORD-1003,flagged,order_date,01/18/2026,,#3 Date not in YYYY-MM-DD format
+57,ORD-1103,flagged,order_date,28/02/2026,,#3 Date not in YYYY-MM-DD format
+60,ORD-1125,flagged,order_date,19/05/2026,,#3 Date not in YYYY-MM-DD format
+66,ORD-1048,flagged,order_date,April 9 2026,,#3 Date not in YYYY-MM-DD format
+67,ORD-1002,flagged,order_date,03/02/2026,,#4 Date can be read as day/month or month/day
+68,ORD-1098,flagged,order_date,01/21/2026,,#3 Date not in YYYY-MM-DD format
+69,ORD-1136,flagged,order_date,02/06/2026,,#4 Date can be read as day/month or month/day
+72,ORD-1013,flagged,sales,2160.00,,#8 Sales does not equal quantity x unit price
+73,ORD-1023,flagged,order_date,17/01/2026,,#3 Date not in YYYY-MM-DD format
+74,ORD-1059,flagged,order_date,03/09/2026,,#4 Date can be read as day/month or month/day
+74,ORD-1059,flagged,sales,2160.00,,#8 Sales does not equal quantity x unit price
+75,ORD-1089,flagged,order_date,23/01/2026,,#3 Date not in YYYY-MM-DD format
+76,ORD-1028,flagged,order_date,03/18/2026,,#3 Date not in YYYY-MM-DD format
+78,ORD-1077,flagged,order_date,09/01/2026,,#4 Date can be read as day/month or month/day
+83,ORD-1096,flagged,order_date,02/11/2026,,#4 Date can be read as day/month or month/day
+84,ORD-1118,flagged,order_date,April 26 2026,,#3 Date not in YYYY-MM-DD format
+85,ORD-1008,flagged,order_date,21/03/2026,,#3 Date not in YYYY-MM-DD format
+87,ORD-1078,flagged,order_date,08/06/2026,,#4 Date can be read as day/month or month/day
+87,ORD-1078,flagged,quantity,-1,,#10 Negative quantity
+89,ORD-1110,flagged,order_date,January 14 2026,,#3 Date not in YYYY-MM-DD format
+90,ORD-1113,flagged,order_date,January 28 2026,,#3 Date not in YYYY-MM-DD format
+95,ORD-1007,flagged,order_date,11/03/2026,,#4 Date can be read as day/month or month/day
+98,ORD-1100,flagged,order_date,05/22/2026,,#3 Date not in YYYY-MM-DD format
+101,ORD-1123,flagged,order_date,04/02/2026,,#4 Date can be read as day/month or month/day
+103,ORD-1101,flagged,order_date,20/02/2026,,#3 Date not in YYYY-MM-DD format
+104,ORD-1012,flagged,order_date,02/23/2026,,#3 Date not in YYYY-MM-DD format
+105,ORD-1082,flagged,order_date,04/01/2026,,#4 Date can be read as day/month or month/day
+107,ORD-1017,flagged,order_date,05/18/2026,,#3 Date not in YYYY-MM-DD format
+109,ORD-1091,flagged,order_id,ORD-1091,,#2 Order ID used for two different orders
+112,ORD-1137,flagged,order_date,January 22 2026,,#3 Date not in YYYY-MM-DD format
+113,ORD-1016,flagged,order_date,05/03/2026,,#4 Date can be read as day/month or month/day
+115,ORD-1124,flagged,order_date,February 17 2026,,#3 Date not in YYYY-MM-DD format
+118,ORD-1045,flagged,order_date,18/06/2026,,#3 Date not in YYYY-MM-DD format
+120,ORD-1133,flagged,order_date,09/02/2026,,#4 Date can be read as day/month or month/day
+123,ORD-1043,flagged,order_date,01/27/2026,,#3 Date not in YYYY-MM-DD format
+124,ORD-1052,flagged,quantity,,,#11 Missing quantity
+127,ORD-1046,flagged,quantity,5000,,#9 Extreme quantity (100 or more units)
+132,ORD-1109,flagged,order_date,February 24 2026,,#3 Date not in YYYY-MM-DD format
+137,ORD-1135,flagged,order_date,02/17/2026,,#3 Date not in YYYY-MM-DD format
+138,ORD-1122,flagged,order_date,February 9 2026,,#3 Date not in YYYY-MM-DD format
+142,ORD-1087,flagged,order_date,02/21/2026,,#3 Date not in YYYY-MM-DD format
+145,ORD-1055,flagged,order_date,04/01/2026,,#4 Date can be read as day/month or month/day
