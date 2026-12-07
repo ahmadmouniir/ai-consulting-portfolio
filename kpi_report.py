@@ -71,3 +71,32 @@ print(f"Duplicate rows:           {len(dup_rows):,} (kept in all figures above)"
 print(f"If duplicates removed:")
 print(f"  Total sales would fall by  ${dup_sales:,.2f} ({dup_sales / total_sales:.3%})")
 print(f"  Total profit would fall by ${dup_profit:,.2f} ({dup_profit / total_profit:.3%})")
+
+# Step 9: Convert total sales and profit (USD) into other currencies.
+# Rates come from data/exchange_rates.csv (filled by fetch_rates.py), where
+# each row means "1 USD = rate units of currency" on that rate_date.
+RATES_FILE = Path(__file__).parent / "data" / "exchange_rates.csv"
+CURRENCIES = ["EUR", "JPY", "ZAR", "GBP"]
+
+print("\nTotals in Other Currencies")
+print("-" * 50)
+if not RATES_FILE.exists():
+    print(f"Skipped: {RATES_FILE.name} not found. Run fetch_rates.py first.")
+else:
+    rates = pd.read_csv(RATES_FILE)
+    # Keep only USD-based rates for the currencies we want
+    rates = rates[(rates["base"] == "USD") & (rates["currency"].isin(CURRENCIES))]
+    # For each currency, keep the row with the latest rate_date
+    # (like sorting by date in Excel and taking the last row per currency)
+    rates = rates.sort_values(["rate_date", "fetched_at"])
+    latest = rates.groupby("currency").tail(1).set_index("currency")
+
+    print(f"{'Currency':<9}{'Rate (1 USD =)':>16}{'Rate date':>13}"
+          f"{'Total Sales':>20}{'Total Profit':>18}")
+    for cur in CURRENCIES:
+        if cur not in latest.index:
+            print(f"{cur:<9}  no rate found in file - skipped")
+            continue
+        rate = latest.loc[cur, "rate"]
+        print(f"{cur:<9}{rate:>16}{latest.loc[cur, 'rate_date']:>13}"
+              f"{total_sales * rate:>20,.2f}{total_profit * rate:>18,.2f}")
