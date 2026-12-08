@@ -1,0 +1,166 @@
+{
+  "source_file": "SampleSuperstore.csv",
+  "row_count": 9994,
+  "notes": "Money in USD rounded to 2 decimals; percentages rounded to 1 decimal. All figures include duplicate rows.",
+  "totals": {
+    "sales": 2297200.86,
+    "profit": 286397.02,
+    "margin_pct": 12.5
+  },
+  "by_region": [
+    {
+      "region": "West",
+      "sales": 725457.82,
+      "profit": 108418.45,
+      "margin_pct": 14.9
+    },
+    {
+      "region": "East",
+      "sales": 678781.24,
+      "profit": 91522.78,
+      "margin_pct": 13.5
+    },
+    {
+      "region": "Central",
+      "sales": 501239.89,
+      "profit": 39706.36,
+      "margin_pct": 7.9
+    },
+    {
+      "region": "South",
+      "sales": 391721.91,
+      "profit": 46749.43,
+      "margin_pct": 11.9
+    }
+  ],
+  "sub_category_profit": {
+    "top_5": [
+      {
+        "sub_category": "Copiers",
+        "profit": 55617.82
+      },
+      {
+        "sub_category": "Phones",
+        "profit": 44515.73
+      },
+      {
+        "sub_category": "Accessories",
+        "profit": 41936.64
+      },
+      {
+        "sub_category": "Paper",
+        "profit": 34053.57
+      },
+      {
+        "sub_category": "Binders",
+        "profit": 30221.76
+      }
+    ],
+    "bottom_5": [
+      {
+        "sub_category": "Tables",
+        "profit": -17725.48
+      },
+      {
+        "sub_category": "Bookcases",
+        "profit": -3472.56
+      },
+      {
+        "sub_category": "Supplies",
+        "profit": -1189.1
+      },
+      {
+        "sub_category": "Fasteners",
+        "profit": 949.52
+      },
+      {
+        "sub_category": "Machines",
+        "profit": 3384.76
+      }
+    ]
+  },
+  "by_discount_band": [
+    {
+      "band": "0%",
+      "rows": 4798,
+      "sales": 1087908.47,
+      "profit": 320987.6,
+      "margin_pct": 29.5
+    },
+    {
+      "band": "1-20%",
+      "rows": 3803,
+      "sales": 846522.24,
+      "profit": 100785.47,
+      "margin_pct": 11.9
+    },
+    {
+      "band": "21-40%",
+      "rows": 460,
+      "sales": 234137.9,
+      "profit": -35817.47,
+      "margin_pct": -15.3
+    },
+    {
+      "band": "41-80%",
+      "rows": 933,
+      "sales": 128632.25,
+      "profit": -99558.59,
+      "margin_pct": -77.4
+    }
+  ],
+  "discount_rows_outside_bands": 0,
+  "states_profit_summary": {
+    "state_count": 49,
+    "states_with_negative_profit": 10
+  },
+  "lowest_profit_5_states": {
+    "note": "The 5 states with the lowest total profit, worst first. This is not the full list of loss-making states; see states_profit_summary for that count.",
+    "states": [
+      {
+        "state": "Texas",
+        "sales": 170188.05,
+        "profit": -25729.36,
+        "margin_pct": -15.1,
+        "avg_discount_pct": 37.0
+      },
+      {
+        "state": "Ohio",
+        "sales": 78258.14,
+        "profit": -16971.38,
+        "margin_pct": -21.7,
+        "avg_discount_pct": 32.5
+      },
+      {
+        "state": "Pennsylvania",
+        "sales": 116511.91,
+        "profit": -15559.96,
+        "margin_pct": -13.4,
+        "avg_discount_pct": 32.9
+      },
+      {
+        "state": "Illinois",
+        "sales": 80166.1,
+        "profit": -12607.89,
+        "margin_pct": -15.7,
+        "avg_discount_pct": 39.0
+      },
+      {
+        "state": "North Carolina",
+        "sales": 55603.16,
+        "profit": -7490.91,
+        "margin_pct": -13.5,
+        "avg_discount_pct": 28.4
+      }
+    ]
+  },
+  "duplicates": {
+    "duplicate_row_count": 17,
+    "sales_in_duplicates": 1005.27,
+    "profit_in_duplicates": 155.6,
+    "sales_pct_of_total": 0.0,
+    "profit_pct_of_total": 0.1,
+    "sales_if_removed": 2296195.59,
+    "profit_if_removed": 286241.42
+  }
+}
