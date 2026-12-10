@@ -1,0 +1,472 @@
+{
+  "chosen_week": {
+    "start_monday": "2017-12-18",
+    "end_sunday": "2017-12-24",
+    "reason": "Latest order date in the data is 2017-12-30 (Saturday). The latest week whose Sunday is on or before that date starts 2017-12-18."
+  },
+  "current_week": {
+    "sales": 23662.36,
+    "profit": 4245.49,
+    "margin_pct": 17.94,
+    "orders": 52.0,
+    "avg_order_value": 455.05
+  },
+  "vs_previous_week": {
+    "week_start": "2017-12-11",
+    "values": {
+      "sales": 10495.96,
+      "profit": 758.96,
+      "margin_pct": 7.23,
+      "orders": 37.0,
+      "avg_order_value": 283.67
+    },
+    "change_pct": {
+      "sales": 125.4,
+      "profit": 459.4,
+      "margin_pct": 148.1,
+      "orders": 40.5,
+      "avg_order_value": 60.4
+    },
+    "margin_change_points": 10.71
+  },
+  "vs_same_week_last_year": {
+    "week_start": "2016-12-19",
+    "values": {
+      "sales": 21384.95,
+      "profit": 2740.47,
+      "margin_pct": 12.81,
+      "orders": 32.0,
+      "avg_order_value": 668.28
+    },
+    "change_pct": {
+      "sales": 10.6,
+      "profit": 54.9,
+      "margin_pct": 40.0,
+      "orders": 62.5,
+      "avg_order_value": -31.9
+    },
+    "margin_change_points": 5.13
+  },
+  "vs_previous_4_week_average": {
+    "week_starts": [
+      "2017-12-11",
+      "2017-12-04",
+      "2017-11-27",
+      "2017-11-20"
+    ],
+    "values": {
+      "sales": 21736.19,
+      "profit": 1785.24,
+      "margin_pct": 8.21,
+      "orders": 54.5,
+      "avg_order_value": 398.83
+    },
+    "change_pct": {
+      "sales": 8.9,
+      "profit": 137.8,
+      "margin_pct": 118.5,
+      "orders": -4.6,
+      "avg_order_value": 14.1
+    },
+    "margin_change_points": 9.73
+  },
+  "breakdowns": {
+    "region": [
+      {
+        "Region": "West",
+        "sales": 7355.68,
+        "profit": 1425.14,
+        "margin_pct": 19.37,
+        "orders": 16.0,
+        "avg_order_value": 459.73,
+        "last_year": {
+          "sales": 8932.76,
+          "profit": 818.83,
+          "margin_pct": 9.17,
+          "orders": 10.0,
+          "avg_order_value": 893.28
+        },
+        "change_pct_vs_last_year": {
+          "sales": -17.7,
+          "profit": 74.0,
+          "margin_pct": 111.2,
+          "orders": 60.0,
+          "avg_order_value": -48.5
+        }
+      },
+      {
+        "Region": "East",
+        "sales": 6222.11,
+        "profit": 1392.6,
+        "margin_pct": 22.38,
+        "orders": 16.0,
+        "avg_order_value": 388.88,
+        "last_year": {
+          "sales": 8675.82,
+          "profit": 1160.92,
+          "margin_pct": 13.38,
+          "orders": 12.0,
+          "avg_order_value": 722.98
+        },
+        "change_pct_vs_last_year": {
+          "sales": -28.3,
+          "profit": 20.0,
+          "margin_pct": 67.3,
+          "orders": 33.3,
+          "avg_order_value": -46.2
+        }
+      },
+      {
+        "Region": "South",
+        "sales": 5182.34,
+        "profit": 444.86,
+        "margin_pct": 8.58,
+        "orders": 10.0,
+        "avg_order_value": 518.23,
+        "last_year": {
+          "sales": 2653.43,
+          "profit": 645.96,
+          "margin_pct": 24.34,
+          "orders": 5.0,
+          "avg_order_value": 530.69
+        },
+        "change_pct_vs_last_year": {
+          "sales": 95.3,
+          "profit": -31.1,
+          "margin_pct": -64.7,
+          "orders": 100.0,
+          "avg_order_value": -2.3
+        }
+      },
+      {
+        "Region": "Central",
+        "sales": 4902.24,
+        "profit": 982.89,
+        "margin_pct": 20.05,
+        "orders": 10.0,
+        "avg_order_value": 490.22,
+        "last_year": {
+          "sales": 1122.95,
+          "profit": 114.75,
+          "margin_pct": 10.22,
+          "orders": 5.0,
+          "avg_order_value": 224.59
+        },
+        "change_pct_vs_last_year": {
+          "sales": 336.6,
+          "profit": 756.5,
+          "margin_pct": 96.2,
+          "orders": 100.0,
+          "avg_order_value": 118.3
+        }
+      }
+    ],
+    "category": [
+      {
+        "Category": "Office Supplies",
+        "sales": 10527.39,
+        "profit": 1770.54,
+        "margin_pct": 16.82,
+        "orders": 39.0,
+        "avg_order_value": 269.93,
+        "last_year": {
+          "sales": 2652.78,
+          "profit": 238.06,
+          "margin_pct": 8.97,
+          "orders": 19.0,
+          "avg_order_value": 139.62
+        },
+        "change_pct_vs_last_year": {
+          "sales": 296.8,
+          "profit": 643.7,
+          "margin_pct": 87.5,
+          "orders": 105.3,
+          "avg_order_value": 93.3
+        }
+      },
+      {
+        "Category": "Furniture",
+        "sales": 7274.04,
+        "profit": 557.53,
+        "margin_pct": 7.66,
+        "orders": 19.0,
+        "avg_order_value": 382.84,
+        "last_year": {
+          "sales": 10181.34,
+          "profit": 1611.95,
+          "margin_pct": 15.83,
+          "orders": 16.0,
+          "avg_order_value": 636.33
+        },
+        "change_pct_vs_last_year": {
+          "sales": -28.6,
+          "profit": -65.4,
+          "margin_pct": -51.6,
+          "orders": 18.8,
+          "avg_order_value": -39.8
+        }
+      },
+      {
+        "Category": "Technology",
+        "sales": 5860.93,
+        "profit": 1917.43,
+        "margin_pct": 32.72,
+        "orders": 12.0,
+        "avg_order_value": 488.41,
+        "last_year": {
+          "sales": 8550.83,
+          "profit": 890.46,
+          "margin_pct": 10.41,
+          "orders": 10.0,
+          "avg_order_value": 855.08
+        },
+        "change_pct_vs_last_year": {
+          "sales": -31.5,
+          "profit": 115.3,
+          "margin_pct": 214.3,
+          "orders": 20.0,
+          "avg_order_value": -42.9
+        }
+      }
+    ],
+    "segment": [
+      {
+        "Segment": "Consumer",
+        "sales": 15465.53,
+        "profit": 2029.35,
+        "margin_pct": 13.12,
+        "orders": 33.0,
+        "avg_order_value": 468.65,
+        "last_year": {
+          "sales": 9040.57,
+          "profit": 2060.22,
+          "margin_pct": 22.79,
+          "orders": 14.0,
+          "avg_order_value": 645.75
+        },
+        "change_pct_vs_last_year": {
+          "sales": 71.1,
+          "profit": -1.5,
+          "margin_pct": -42.4,
+          "orders": 135.7,
+          "avg_order_value": -27.4
+        }
+      },
+      {
+        "Segment": "Corporate",
+        "sales": 4184.38,
+        "profit": 1012.96,
+        "margin_pct": 24.21,
+        "orders": 13.0,
+        "avg_order_value": 321.88,
+        "last_year": {
+          "sales": 9911.58,
+          "profit": 1006.1,
+          "margin_pct": 10.15,
+          "orders": 14.0,
+          "avg_order_value": 707.97
+        },
+        "change_pct_vs_last_year": {
+          "sales": -57.8,
+          "profit": 0.7,
+          "margin_pct": 138.5,
+          "orders": -7.1,
+          "avg_order_value": -54.5
+        }
+      },
+      {
+        "Segment": "Home Office",
+        "sales": 4012.45,
+        "profit": 1203.18,
+        "margin_pct": 29.99,
+        "orders": 6.0,
+        "avg_order_value": 668.74,
+        "last_year": {
+          "sales": 2432.81,
+          "profit": -325.85,
+          "margin_pct": -13.39,
+          "orders": 4.0,
+          "avg_order_value": 608.2
+        },
+        "change_pct_vs_last_year": {
+          "sales": 64.9,
+          "profit": 469.2,
+          "margin_pct": 324.0,
+          "orders": 50.0,
+          "avg_order_value": 10.0
+        }
+      }
+    ],
+    "sub_category_movers_vs_4wk_avg": {
+      "top_3": [
+        {
+          "sub_category": "Supplies",
+          "sales": 2430.28,
+          "avg_4wk_sales": 23.93,
+          "change": 2406.35,
+          "change_pct": 10054.7
+        },
+        {
+          "sub_category": "Copiers",
+          "sales": 2879.95,
+          "avg_4wk_sales": 949.98,
+          "change": 1929.97,
+          "change_pct": 203.2
+        },
+        {
+          "sub_category": "Storage",
+          "sales": 3588.91,
+          "avg_4wk_sales": 1903.54,
+          "change": 1685.36,
+          "change_pct": 88.5
+        }
+      ],
+      "bottom_3": [
+        {
+          "sub_category": "Phones",
+          "sales": 1473.94,
+          "avg_4wk_sales": 4064.17,
+          "change": -2590.23,
+          "change_pct": -63.7
+        },
+        {
+          "sub_category": "Binders",
+          "sales": 349.96,
+          "avg_4wk_sales": 1661.09,
+          "change": -1311.13,
+          "change_pct": -78.9
+        },
+        {
+          "sub_category": "Furnishings",
+          "sales": 476.78,
+          "avg_4wk_sales": 1674.94,
+          "change": -1198.16,
+          "change_pct": -71.5
+        }
+      ]
+    },
+    "states": {
+      "top_5_by_sales": [
+        {
+          "state": "California",
+          "sales": 4976.66,
+          "profit": 1615.34,
+          "margin_pct": 32.46,
+          "orders": 10.0,
+          "avg_order_value": 497.67
+        },
+        {
+          "state": "New York",
+          "sales": 3663.07,
+          "profit": 930.5,
+          "margin_pct": 25.4,
+          "orders": 8.0,
+          "avg_order_value": 457.88
+        },
+        {
+          "state": "Louisiana",
+          "sales": 2378.47,
+          "profit": 333.85,
+          "margin_pct": 14.04,
+          "orders": 2.0,
+          "avg_order_value": 1189.23
+        },
+        {
+          "state": "Michigan",
+          "sales": 2283.43,
+          "profit": 577.13,
+          "margin_pct": 25.27,
+          "orders": 1.0,
+          "avg_order_value": 2283.43
+        },
+        {
+          "state": "Tennessee",
+          "sales": 1393.67,
+          "profit": -254.99,
+          "margin_pct": -18.3,
+          "orders": 2.0,
+          "avg_order_value": 696.83
+        }
+      ],
+      "states_with_loss": [
+        {
+          "state": "Tennessee",
+          "sales": 1393.67,
+          "profit": -254.99,
+          "margin_pct": -18.3,
+          "orders": 2.0,
+          "avg_order_value": 696.83
+        },
+        {
+          "state": "Colorado",
+          "sales": 193.63,
+          "profit": -197.23,
+          "margin_pct": -101.86,
+          "orders": 1.0,
+          "avg_order_value": 193.63
+        },
+        {
+          "state": "Arizona",
+          "sales": 1033.47,
+          "profit": -27.87,
+          "margin_pct": -2.7,
+          "orders": 2.0,
+          "avg_order_value": 516.74
+        },
+        {
+          "state": "Texas",
+          "sales": 430.43,
+          "profit": -18.71,
+          "margin_pct": -4.35,
+          "orders": 3.0,
+          "avg_order_value": 143.48
+        }
+      ]
+    },
+    "discount_bands": [
+      {
+        "discount_band": "0%",
+        "lines": 55,
+        "sales": 14751.86,
+        "profit": 3274.36,
+        "margin_pct": 22.2,
+        "orders": 33.0
+      },
+      {
+        "discount_band": "1-20%",
+        "lines": 35,
+        "sales": 7002.66,
+        "profit": 1558.72,
+        "margin_pct": 22.26,
+        "orders": 22.0
+      },
+      {
+        "discount_band": "21-40%",
+        "lines": 2,
+        "sales": 1564.91,
+        "profit": -154.83,
+        "margin_pct": -9.89,
+        "orders": 2.0
+      },
+      {
+        "discount_band": "41-80%",
+        "lines": 7,
+        "sales": 342.93,
+        "profit": -432.76,
+        "margin_pct": -126.2,
+        "orders": 7.0
+      }
+    ],
+    "notes": [
+      "An order can contain several categories, sub-categories or discount bands, so order counts in those tables can add up to more than the week's total orders. Region, segment and state orders do add up, because each order has one customer and one ship-to address.",
+      "Sub-category movers are ranked by the dollar change in sales vs the weekly average of the previous 4 weeks.",
+      "States with loss = every state with negative profit this week, biggest loss first, whether or not it is also in the top 5."
+    ]
+  },
+  "notes": [
+    "Orders = unique Order IDs, not rows.",
+    "Margin % = profit / sales. Average order value = sales / orders.",
+    "4-week average margin and order value come from 4-week totals, not an average of weekly ratios.",
+    "change_pct for margin is the % change of the margin itself; margin_change_points is the simple difference."
+  ]
+}
