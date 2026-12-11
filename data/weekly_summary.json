@@ -92,6 +92,10 @@
           "margin_pct": 111.2,
           "orders": 60.0,
           "avg_order_value": -48.5
+        },
+        "change_dollars_vs_last_year": {
+          "sales": -1577.08,
+          "profit": 606.31
         }
       },
       {
@@ -114,6 +118,10 @@
           "margin_pct": 67.3,
           "orders": 33.3,
           "avg_order_value": -46.2
+        },
+        "change_dollars_vs_last_year": {
+          "sales": -2453.71,
+          "profit": 231.68
         }
       },
       {
@@ -136,6 +144,10 @@
           "margin_pct": -64.7,
           "orders": 100.0,
           "avg_order_value": -2.3
+        },
+        "change_dollars_vs_last_year": {
+          "sales": 2528.91,
+          "profit": -201.1
         }
       },
       {
@@ -158,6 +170,10 @@
           "margin_pct": 96.2,
           "orders": 100.0,
           "avg_order_value": 118.3
+        },
+        "change_dollars_vs_last_year": {
+          "sales": 3779.29,
+          "profit": 868.14
         }
       }
     ],
@@ -182,6 +198,10 @@
           "margin_pct": 87.5,
           "orders": 105.3,
           "avg_order_value": 93.3
+        },
+        "change_dollars_vs_last_year": {
+          "sales": 7874.6,
+          "profit": 1532.47
         }
       },
       {
@@ -204,6 +224,10 @@
           "margin_pct": -51.6,
           "orders": 18.8,
           "avg_order_value": -39.8
+        },
+        "change_dollars_vs_last_year": {
+          "sales": -2907.29,
+          "profit": -1054.42
         }
       },
       {
@@ -226,6 +250,10 @@
           "margin_pct": 214.3,
           "orders": 20.0,
           "avg_order_value": -42.9
+        },
+        "change_dollars_vs_last_year": {
+          "sales": -2689.9,
+          "profit": 1026.97
         }
       }
     ],
@@ -250,6 +278,10 @@
           "margin_pct": -42.4,
           "orders": 135.7,
           "avg_order_value": -27.4
+        },
+        "change_dollars_vs_last_year": {
+          "sales": 6424.96,
+          "profit": -30.87
         }
       },
       {
@@ -272,6 +304,10 @@
           "margin_pct": 138.5,
           "orders": -7.1,
           "avg_order_value": -54.5
+        },
+        "change_dollars_vs_last_year": {
+          "sales": -5727.19,
+          "profit": 6.85
         }
       },
       {
@@ -294,6 +330,10 @@
           "margin_pct": 324.0,
           "orders": 50.0,
           "avg_order_value": 10.0
+        },
+        "change_dollars_vs_last_year": {
+          "sales": 1579.64,
+          "profit": 1529.03
         }
       }
     ],
@@ -460,7 +500,8 @@
     "notes": [
       "An order can contain several categories, sub-categories or discount bands, so order counts in those tables can add up to more than the week's total orders. Region, segment and state orders do add up, because each order has one customer and one ship-to address.",
       "Sub-category movers are ranked by the dollar change in sales vs the weekly average of the previous 4 weeks.",
-      "States with loss = every state with negative profit this week, biggest loss first, whether or not it is also in the top 5."
+      "States with loss = every state with negative profit this week, biggest loss first, whether or not it is also in the top 5.",
+      "change_dollars_vs_last_year in the region, category and segment tables = this week minus the same week last year, for sales and profit."
     ]
   },
   "notes": [

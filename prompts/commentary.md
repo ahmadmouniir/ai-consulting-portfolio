@@ -16,6 +16,7 @@ supplies retailer, based only on the data in kpi_summary.json.
 - Write for a busy executive: plain English, no jargon.
 - The data has no dates. Do not describe trends, growth, or changes over time.
 - Round money for an executive reader: use $K under a million and $M above (for example $286K, $2.3M). Keep percentages to 1 decimal.
+- Name the item right next to each number, for example "the 0% band earns 29.5%", not a number that refers back to something named earlier.
 
 # Good example of a bullet
 - Central has the lowest margin of all regions (7.9%), well below West (14.9%).

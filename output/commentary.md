@@ -1,13 +1,13 @@
-# Sales Performance Commentary
+# Performance Commentary
 
-**Headline:** Deep discounts are linked to heavy losses: sales discounted 41–80% run at a -77.4% margin, against 29.5% for full-price sales.
+**Deep discounts are associated with heavy losses: the 41-80% discount band loses $100K (margin -77.4%), while the 0% band earns a 29.5% margin.**
 
-- The business made $286K profit on $2.3M sales, a 12.5% margin.
-- Margin falls as discounts rise: 1–20% discounts earn 11.9%, 21–40% discounts lose money (-15.3%), and 41–80% discounts lose $99.6K.
-- Central has the lowest regional margin (7.9%), well below West (14.9%).
-- Tables lose the most of any sub-category (-$17.7K); Bookcases and Supplies also lose money. Copiers earn the most ($55.6K).
-- 10 of 49 states lose money. The five worst, led by Texas (-$25.7K), have average discounts of 28.4% to 39.0%.
+- Total sales are $2.3M with $286K profit, a 12.5% margin.
+- The 21-40% discount band also loses money: -$36K profit, a -15.3% margin.
+- Central has the lowest margin of all regions (7.9%), well below West (14.9%).
+- Tables are the biggest loss-making sub-category (-$18K profit); Copiers earn the most profit ($56K).
+- 10 of 49 states lose money. Texas has the lowest profit (-$26K, -15.1% margin) and an average discount of 37.0%; Illinois (-$13K profit) averages a 39.0% discount.
 
-**Recommendation:** The Sales Director should require approval for discounts above 20%, starting in Texas, Ohio and Illinois. Measure margin by discount band and profit by state. Risk: some deep discounts may protect volume or key accounts, so track sales as well as margin.
+**Recommendation:** The Sales Director should require approval for discounts above 20% in the five lowest-profit states (Texas, Ohio, Pennsylvania, Illinois, North Carolina), then track margin and sales by discount band in those states. Risk: tighter discounts may cost some sales volume, which this data cannot predict.
 
-**Data notes:** The data has no dates, so no trends are shown. Figures include 17 duplicate rows (0.1% of profit). The data shows association, not cause, and does not explain why discounts were given.
+**Data notes:** The data has no dates, so it shows no trends. It does not explain why discounts were given or whether they won extra sales. Figures include 17 duplicate rows (0.1% of profit).

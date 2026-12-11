@@ -122,7 +122,7 @@ def group_totals(rows, column):
 
 
 def full_table(column):
-    """Every group: this week's measures plus % change vs the same week last year."""
+    """Every group: this week's measures plus % and dollar change vs the same week last year."""
     now = group_totals(rows_now, column)
     ly = group_totals(rows_last_year, column)
     # Outer join so a group with sales in only one of the two weeks still shows, with 0 for the other.
@@ -136,6 +136,11 @@ def full_table(column):
             **this,
             "last_year": before,
             "change_pct_vs_last_year": {k: pct_change(this[k], before[k]) for k in this},
+            # Dollar change, like =this_week - last_year in Excel. Worked out from unrounded totals.
+            "change_dollars_vs_last_year": {
+                "sales": round(float(r["sales"] - r["sales_ly"]), 2),
+                "profit": round(float(r["profit"] - r["profit_ly"]), 2),
+            },
         })
     return table
 
@@ -220,6 +225,8 @@ breakdowns = {
         "previous 4 weeks.",
         "States with loss = every state with negative profit this week, biggest loss first, "
         "whether or not it is also in the top 5.",
+        "change_dollars_vs_last_year in the region, category and segment tables = this week minus the "
+        "same week last year, for sales and profit.",
     ],
 }
 
