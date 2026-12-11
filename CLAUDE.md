@@ -11,6 +11,7 @@ Explain code and changes in simple business terms, as you would to an Excel expe
 - Do not delete rows silently. Flag suspicious rows and explain why,
   and ask me before removing anything.
 - When you calculate a number, say how I can check it in Excel.
+- Never open, read, print or copy the .env file. It holds a secret API key.
 
 ## Rules for conclusions
 - Separate what the data shows from what you think might explain it.

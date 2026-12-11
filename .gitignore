@@ -1,3 +1,4 @@
 # Python's automatic cache of compiled code - rebuilt on every run, not worth saving
 __pycache__/
 *.mp4
+.env

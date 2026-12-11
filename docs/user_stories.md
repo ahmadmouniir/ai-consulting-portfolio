@@ -65,3 +65,14 @@ Acceptance criteria:
 - Each run's output is saved with its date, so earlier versions are kept.
 
 Status: Not started (Week 2 backlog)
+## 6. IT lead: the API key never leaks
+As the IT lead, I want the API key kept out of the code, the chat and the repository, so that it cannot be stolen or misused.
+
+Acceptance criteria:
+- The key is stored only in a .env file that Git ignores.
+- git status never lists .env.
+- No script prints the key.
+- The AI assistant is instructed never to open the .env file.
+- The key has an expiry date and a monthly spending limit.
+
+Status: Done (Week 2 Day 3)
