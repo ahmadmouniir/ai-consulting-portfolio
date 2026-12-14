@@ -25,8 +25,15 @@ Examples: "12.5%" matches 12.5; "$2.3M" matches 2,297,200.86;
 
 Dates: if the JSON has a "chosen_week" section (start_monday / end_sunday),
 dates in the commentary such as "Monday 18 to Sunday 24 December 2017"
-are checked against that week only. Dates stored as text in the JSON
-(like "2017-11-20") are never used as numbers.
+must fall in one of these periods recorded in the JSON: the chosen week,
+the previous week, the previous 4 weeks, the same week last year, or be
+the last date in the data. A date in last year's week must include its
+year, because "25 Dec" on its own is read as this year. Dates stored as
+text in the JSON (like "2017-11-20") are never used as numbers.
+
+Length: the words and bullets are counted and compared with the limits in
+the LENGTH SETTINGS below. Too many words, too many bullets, or any
+sub-bullet -> FAIL.
 
 Named items: when a line names an item (e.g. "Central", "Furniture",
 "Tennessee", "21-40%"), the numbers after the name, up to the next name
@@ -45,6 +52,13 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+# ============================================================
+# LENGTH SETTINGS - the commentary FAILS if it goes over these
+# ============================================================
+MAX_WORDS = 250    # most words allowed (symbols on their own, like "-" or "#", are not words)
+MAX_BULLETS = 6    # most top-level bullets allowed (sub-bullets are never allowed)
+# ============================================================
+
 # Step 1: File locations. Defaults are relative to this script.
 BASE = Path(__file__).parent
 DEFAULT_COMMENTARY = BASE / "output" / "commentary.md"
@@ -56,6 +70,9 @@ POLICY_NUMBERS = [
     (r"20%", "discount threshold from the brief"),
     (r"4[-–—]week\b", "4-week average period from the brief"),
 ]
+
+# Period name for dates in the same week last year
+LAST_YEAR = "same week last year"
 
 # JSON keys that hold an item's name, and what kind of item it is
 ITEM_KEYS = {
@@ -203,13 +220,39 @@ def chosen_week_dates(data):
     return [start + timedelta(days=n) for n in range((end - start).days + 1)]
 
 
-def check_date(phrase, week_dates):
-    """Check one date phrase against the chosen week.
-    Returns a list of (number as written, matching week date or None)."""
-    # ISO date like 2017-12-18: the whole date must be in the week
+def collect_allowed_dates(data, week_dates):
+    """List every date the commentary may mention, as {date: period name}.
+    If a date is in two periods, the first one added keeps it."""
+    allowed = {d: "chosen week" for d in week_dates}
+
+    def add_week(start_text, period):
+        start = date.fromisoformat(start_text)
+        for n in range(7):
+            allowed.setdefault(start + timedelta(days=n), period)
+
+    previous = data.get("vs_previous_week", {})
+    if "week_start" in previous:
+        add_week(previous["week_start"], "previous week")
+    for start_text in data.get("vs_previous_4_week_average", {}).get("week_starts", []):
+        add_week(start_text, "previous 4 weeks")
+    # The last date in the data is recorded inside the "reason" sentence
+    last = re.search(r"Latest order date in the data is (\d{4}-\d{2}-\d{2})",
+                     data["chosen_week"].get("reason", ""))
+    if last:
+        allowed.setdefault(date.fromisoformat(last.group(1)), "last date in data")
+    last_year = data.get("vs_same_week_last_year", {})
+    if "week_start" in last_year:
+        add_week(last_year["week_start"], LAST_YEAR)
+    return allowed
+
+
+def check_date(phrase, allowed_dates):
+    """Check one date phrase against the allowed dates.
+    Returns a list of (number as written, matching date or None)."""
+    # ISO date like 2017-12-18: the whole date must be allowed
     if re.fullmatch(r"\d{4}-\d{2}-\d{2}", phrase):
         d = date.fromisoformat(phrase)
-        match = d if d in week_dates else None
+        match = d if d in allowed_dates else None
         return [(part, match) for part in phrase.split("-")]
 
     months = {MONTHS[m.lower().rstrip(".")] for m in re.findall(MON, phrase, re.IGNORECASE)}
@@ -219,13 +262,14 @@ def check_date(phrase, week_dates):
     results = []
     for n in numbers:
         if len(n) == 4:
-            # A year: must be the year of a date in the week
-            match = next((d for d in week_dates if d.year == int(n)), None)
+            # A year: must be the year of an allowed date
+            match = next((d for d in allowed_dates if d.year == int(n)), None)
         else:
-            # A day: must be a week date with that day, in a month (and year) named in the phrase
-            match = next((d for d in week_dates
+            # A day: must be an allowed date with that day, in a month (and year) named
+            # in the phrase. With no year written, last year's week does not count.
+            match = next((d for d, period in allowed_dates.items()
                           if d.day == int(n) and d.month in months
-                          and (not years or d.year in years)), None)
+                          and (d.year in years if years else period != LAST_YEAR)), None)
         results.append((n, match))
     return results
 
@@ -275,6 +319,23 @@ def name_scopes(line, named, sentence_ends):
     return scopes
 
 
+def count_words(text):
+    """Count pieces of text between spaces, ignoring markdown symbols on their own."""
+    return sum(1 for piece in text.split() if re.search(r"\w", piece))
+
+
+def count_bullets(text):
+    """Return (top-level bullets, sub-bullets). A bullet is a line starting with
+    -, *, + or • and a space. Indented by 2+ spaces or a tab = sub-bullet."""
+    top = sub = 0
+    for indent in re.findall(r"^([ \t]*)[-*+•][ \t]+", text, re.MULTILINE):
+        if len(indent.expandtabs(4)) >= 2:
+            sub += 1
+        else:
+            top += 1
+    return top, sub
+
+
 # Step 4: Choose the files: from the command line, or the defaults
 args = sys.argv[1:]
 if len(args) not in (0, 2):
@@ -293,6 +354,7 @@ commentary = commentary_file.read_text(encoding="utf-8")
 json_data = json.loads(json_file.read_text(encoding="utf-8"))
 json_numbers = collect_json_numbers(json_data)
 week_dates = chosen_week_dates(json_data)
+allowed_dates = collect_allowed_dates(json_data, week_dates) if week_dates else {}
 items = collect_items(json_data)
 name_finder = item_name_pattern(items) if items else None
 
@@ -301,16 +363,16 @@ counts = {"NOT FOUND": 0, "WRONG ITEM": 0, "WRONG FIELD": 0, "VERIFIED*": 0}
 for line_no, line in enumerate(commentary.splitlines(), start=1):
     results = []  # (position in line, status, number as written, detail)
 
-    # 6a: Dates (only if the JSON has a chosen week). Checked against the week,
-    # then blanked out so their numbers are not checked again.
+    # 6a: Dates (only if the JSON has a chosen week). Checked against the
+    # allowed periods, then blanked out so their numbers are not checked again.
     if week_dates:
         for m in DATE_PATTERN.finditer(line):
-            for written, matched_date in check_date(m.group(0), week_dates):
+            for written, matched_date in check_date(m.group(0), allowed_dates):
                 if matched_date:
-                    results.append((m.start(), "VERIFIED", written, f"chosen_week date {matched_date}"))
+                    results.append((m.start(), "VERIFIED", written, f"{allowed_dates[matched_date]}: {matched_date}"))
                 else:
                     results.append((m.start(), "NOT FOUND", written,
-                                    f"(date outside chosen week {week_dates[0]} to {week_dates[-1]})"))
+                                    "(date outside every period recorded in the JSON)"))
         line = DATE_PATTERN.sub(lambda m: " " * len(m.group(0)), line)
 
     # 6b: Item names. Remember where each one sits, then blank it out
@@ -393,14 +455,30 @@ for line_no, line in enumerate(commentary.splitlines(), start=1):
         arrow = "-> " if status in ("VERIFIED", "VERIFIED*", "POLICY") else ""
         print(f"{status:<11} line {line_no:>2}  {written:<16} {arrow}{detail}")
 
-# Step 7: Final result
+# Step 7: Length check
+words = count_words(commentary)
+bullets, sub_bullets = count_bullets(commentary)
 print()
+print(f"LENGTH      words: {words} (limit {MAX_WORDS}), bullets: {bullets} (limit {MAX_BULLETS}), "
+      f"sub-bullets: {sub_bullets} (none allowed)")
+
+# Step 8: Final result. The PASS/FAIL line must stay last, because run_eval.py reads it.
+problems = []
 if counts["VERIFIED*"]:
     print(f"* {counts['VERIFIED*']} number(s) match only if the sign is ignored. "
           "Check the wording says 'lost', 'fell' or similar.")
 if counts["NOT FOUND"] or counts["WRONG ITEM"] or counts["WRONG FIELD"]:
-    print(f"FAIL: {counts['NOT FOUND']} number(s) not found, "
-          f"{counts['WRONG ITEM']} matched the wrong item, "
-          f"{counts['WRONG FIELD']} matched the wrong field.")
+    problems.append(f"{counts['NOT FOUND']} number(s) not found, "
+                    f"{counts['WRONG ITEM']} matched the wrong item, "
+                    f"{counts['WRONG FIELD']} matched the wrong field")
+if words > MAX_WORDS:
+    problems.append(f"too long ({words} words, limit {MAX_WORDS})")
+if bullets > MAX_BULLETS:
+    problems.append(f"too many bullets ({bullets}, limit {MAX_BULLETS})")
+if sub_bullets:
+    problems.append(f"{sub_bullets} sub-bullet(s), none allowed")
+if problems:
+    print(f"FAIL: {'; '.join(problems)}.")
     sys.exit(1)
-print("PASS: every number in the commentary is in the JSON, against the right item.")
+print("PASS: every number in the commentary is in the JSON, against the right item, "
+      "and the length is within the limits.")

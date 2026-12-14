@@ -1,0 +1,7 @@
+model,run,checker_result,words,bullets,cost_usd
+claude-sonnet-5-5,1,PASS,196,5,0.043808
+claude-sonnet-5-5,2,PASS,221,5,0.036878
+claude-sonnet-5-5,3,PASS,205,5,0.042218
+claude-opus-5-5,1,FAIL,208,4,0.127836
+claude-opus-5-5,2,FAIL,220,5,0.090956
+claude-opus-5-5,3,FAIL,259,9,0.076216
