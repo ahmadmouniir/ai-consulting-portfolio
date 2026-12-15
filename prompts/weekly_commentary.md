@@ -40,3 +40,4 @@ State which week it covers (Monday to Sunday dates).
 - The recommendation must name one risk or trade-off.
 - Before finishing, count the bullets and words: no more than 6 bullets and 250 words in total. Do not use sub-bullets.
 - Write each item's name before its number, for example "the 41-80% band had a -126.2% margin".
+- Data notes: include only caveats that change how the reader should interpret this week's numbers. Do not restate dates or data ranges unless they affect the results.
