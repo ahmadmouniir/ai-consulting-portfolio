@@ -15,4 +15,6 @@ if not exist logs mkdir logs
 echo ================================================== >> logs\scheduled_runs.log
 echo Run started %date% %time% >> logs\scheduled_runs.log
 "%PYTHON%" run_weekly_report.py %* >> logs\scheduled_runs.log 2>&1
-echo Run finished %date% %time% with exit code %errorlevel% >> logs\scheduled_runs.log
+set RESULT=%errorlevel%
+echo Run finished %date% %time% with exit code %RESULT% >> logs\scheduled_runs.log
+exit /b %RESULT%

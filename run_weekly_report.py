@@ -66,6 +66,10 @@ class StepFailed(Exception):
         self.step = step
 
 
+class Skipped(Exception):
+    """This week already has a draft or an approved report, so no AI call is made."""
+
+
 def last_line(text):
     """Return the last non-empty line of some text."""
     lines = [line for line in text.splitlines() if line.strip()]
@@ -171,6 +175,8 @@ def main():
                         help="use this commentary file instead of calling the API (free test)")
     parser.add_argument("--test-retry-draft", type=Path,
                         help="in test mode, use this file as the 'shortened' version")
+    parser.add_argument("--force", action="store_true",
+                        help="make a new version even if this week already has a draft or approved report")
     args = parser.parse_args()
     test_mode = args.test_draft is not None
     if args.test_retry_draft and not test_mode:
@@ -217,6 +223,16 @@ def main():
             week_start = json.loads(DATA_FILE.read_text(encoding="utf-8"))["chosen_week"]["start_monday"]
         except (OSError, json.JSONDecodeError, KeyError):
             raise StepFailed(step1, "data/weekly_summary.json has no week start date.")
+
+        # Never pay twice for the same week: stop if it is already approved or waiting for approval.
+        # An alert alone does not stop the run, because rerunning is how a person retries.
+        if not args.force:
+            if (reports / "approved" / f"{week_start}_commentary.md").exists():
+                raise Skipped("already approved",
+                              f"the week starting {week_start} is already approved")
+            if (drafts / f"{week_start}_commentary.md").exists():
+                raise Skipped("draft already waiting for approval",
+                              f"the week starting {week_start} already has a draft waiting for approval")
 
         # Step 2: write the commentary (or use the test file)
         print(f"\n=== Step 2 of 3: commentary for the week starting {week_start} ===")
@@ -299,6 +315,10 @@ def main():
     except StepFailed as error:
         result = f"stopped at {error.step}"
         print(f"\nSTOPPED. {error}")
+    except Skipped as skip:
+        reason, message = skip.args
+        result = f"skipped: {reason}"  # total_cost is still 0: no AI call was made
+        print(f"\nSKIPPED: {message}. No AI call made.")
 
     # Always log the run, including stopped runs, because money may have been spent
     is_new_log = pipeline_log.stat().st_size == 0
@@ -309,7 +329,8 @@ def main():
         writer.writerow([datetime.now().strftime("%Y-%m-%d %H:%M:%S"), week_start, model,
                          result, retries, f"{total_cost:.6f}"])
     print(f"Logged in {pipeline_log.relative_to(FOLDER)}. Total cost of this run: ${total_cost:.6f}")
-    if result != "draft ready":
+    # A skip is a normal outcome (exit code 0), not an error
+    if result != "draft ready" and not result.startswith("skipped"):
         sys.exit(1)
 
 

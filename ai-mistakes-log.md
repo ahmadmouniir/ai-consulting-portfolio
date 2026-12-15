@@ -79,3 +79,14 @@ A record of mistakes the AI made during my work, and what I learned from each on
 
 - **What happened:** A data note said the 125.4% weekly jump "is not headlined", which describes the AI's choices, not the business.
 - **Lesson:** Added a rule to the brief: write only about the business.
+## Week 2 Day 6: a fresh Claude Code session guessed what "save it" meant
+- What happened: I typed "Yes, save it" into a new Claude Code session that had never seen the proposal. It guessed "save" meant a Git commit, committed two files, and never made the requested change.
+- How it was caught: the --force test failed with "unrecognized arguments".
+- Fix: pasted the full instruction again, saying "edit the file, do not commit".
+- Lesson: a new session has no memory of earlier ones. Always give the full instruction, and check the prompt: ❯ is Claude Code, PS C:\...> is PowerShell.
+
+## Week 2 Day 6: the scheduled run reported success even when the report was stopped
+- What happened: the starter file (run_scheduled.bat) ended with a log line, and Windows reads the result of the last line, so Task Scheduler showed 0x0 (success) for a run that raised an alert.
+- How it was caught: the deliberate-failure test (wrong number) showed 0x0 instead of 0x1.
+- Fix: store the pipeline's exit code and pass it on with "exit /b".
+- Lesson: always test the failure path, not only the success path. A monitor that always says "OK" is worse than none.
