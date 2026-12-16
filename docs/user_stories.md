@@ -8,6 +8,9 @@ Acceptance criteria:
 - Every number in the commentary is listed as VERIFIED or NOT FOUND.
 - Any NOT FOUND number makes the check FAIL.
 - A planted wrong number (14.9% changed to 19.4%) is caught in testing.
+- Each number is checked against the right item (region, category, state or
+  discount band), not just anywhere in the data.
+- Swap test: exchanging the East and West values makes the check FAIL.
 
 Status: Done (check_commentary.py)
 
@@ -19,10 +22,11 @@ instead of rebuilding the same tables every week.
 Acceptance criteria:
 - One command produces the KPI summary from the raw data file.
 - The KPI totals match a manual Excel check (total sales, total profit, margin).
-- A draft commentary is produced in a fixed format: headline, 4-5 findings,
-  one recommendation, data notes, under 200 words.
+- A draft commentary is produced in a fixed format: headline, up to 6 bullets,
+  one recommendation and data notes, at most 250 words, no sub-bullets.
 
-Status: Done (prepare_summary.py, prompts/commentary.md); AI step still manual
+Status: Done. The AI step now runs through the API (run_weekly_report.py,
+prepare_weekly_summary.py, generate_commentary.py, prompts/weekly_commentary.md)
 
 ## 3. Finance manager: no misleading currency figures
 As a finance manager, I want any converted currency figures to show the rate
@@ -59,12 +63,25 @@ every Monday morning, so that I can use it in the weekly team meeting.
 
 Acceptance criteria:
 - The full pipeline runs on a schedule without anyone starting it.
+  **Met:** Windows Task Scheduler starts it every Monday at 7:00. The laptop
+  must be on and logged in.
 - The AI step calls the model directly through an API (no manual step).
+  **Met:** generate_commentary.py calls Claude Sonnet 5.5.
 - If the number check FAILS, the report is not sent and the analyst is alerted.
+  **Met:** an alert file is written instead of a draft, and Task Scheduler
+  shows 0x1. The alert is a file, not yet a message.
 - A person approves the commentary before it goes out.
+  **Met:** the draft waits until a person runs approve_report.py.
 - Each run's output is saved with its date, so earlier versions are kept.
+  **Not fully met:** each week has its own dated file and every run is logged,
+  but a new version of the same week (--force) replaces that week's earlier
+  draft.
 
-Status: Not started (Week 2 backlog)
+Not yet delivered from the story itself: the approved report is not sent
+automatically.
+
+Status: Done except delivery by email or Slack, planned for Week 3 with n8n
+
 ## 6. IT lead: the API key never leaks
 As the IT lead, I want the API key kept out of the code, the chat and the repository, so that it cannot be stolen or misused.
 
