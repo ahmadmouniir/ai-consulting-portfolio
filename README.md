@@ -5,7 +5,7 @@ commentary drafted by AI. It runs on a schedule, checks every number in the
 commentary against the source data, and waits for a person to approve the
 final version.
 
-Demo video (75 seconds): [Watch the demo](https://youtu.be/TW-qMT1mRvI)
+Demo video (about 3 minutes): [Watch the demo](https://youtu.be/qMH94-WTb9s)
 
 ## The business problem
 A BI team preparing a weekly sales report with commentary can take up to
