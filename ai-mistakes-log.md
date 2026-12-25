@@ -90,3 +90,15 @@ A record of mistakes the AI made during my work, and what I learned from each on
 - How it was caught: the deliberate-failure test (wrong number) showed 0x0 instead of 0x1.
 - Fix: store the pipeline's exit code and pass it on with "exit /b".
 - Lesson: always test the failure path, not only the success path. A monitor that always says "OK" is worse than none.
+
+## Week 3 Day 1: Claude recommended an outdated way to install n8n
+- What happened: Claude recommended installing n8n with npx, but that method had become outdated a few weeks earlier.
+- How it was caught: reading the startup log.
+- Fix: moved to Docker and n8n v3.
+- Lesson: check the current install guide before setting up a tool.
+
+## Week 3 Day 2: the scheduled run stopped when its window was closed
+- What happened: the scheduled run on 21 December was stopped because its window was closed by mistake.
+- How it was caught: Task Scheduler showed 0xC000013A, and the log had a start but no finish.
+- Fix: the task now runs in the background.
+- Lesson: an unattended run must not depend on an open window.

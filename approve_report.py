@@ -9,6 +9,8 @@ Refuses if:
   - there is an alert for that week (review it, then delete the alert file yourself)
   - that week has already been approved (so an approved report is never overwritten)
 Every approval adds one row to reports/approval_log.csv.
+After approving, the report is emailed through n8n (see deliver_report.py).
+If the email fails, the approval stays valid and the script exits with code 1.
 """
 
 import argparse
@@ -17,6 +19,8 @@ import shutil
 import sys
 from datetime import date, datetime
 from pathlib import Path
+
+from deliver_report import deliver, resend_command
 
 FOLDER = Path(__file__).parent
 LOG_HEADER = ["approved_time", "week_start", "approver", "approved_file"]
@@ -81,6 +85,13 @@ def main():
 
     print(f"APPROVED by {approver}: {approved.relative_to(FOLDER)}")
     print(f"Logged in {log_file.relative_to(FOLDER)}")
+
+    # Step 7: email the approved report. If that does not work, the approval still stands.
+    result = deliver(week_start, test=args.test)
+    if result != "sent":
+        print("The approval above is saved and still valid. Do not approve again.")
+        print(f"If the email still needs sending (see above), use: {resend_command(week_start, args.test)}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -64,23 +64,28 @@ every Monday morning, so that I can use it in the weekly team meeting.
 Acceptance criteria:
 - The full pipeline runs on a schedule without anyone starting it.
   **Met:** Windows Task Scheduler starts it every Monday at 7:00. The laptop
-  must be on and logged in.
+  must be on and awake; sending the email also needs Docker running.
 - The AI step calls the model directly through an API (no manual step).
   **Met:** generate_commentary.py calls Claude Sonnet 5.5.
 - If the number check FAILS, the report is not sent and the analyst is alerted.
   **Met:** an alert file is written instead of a draft, and Task Scheduler
   shows 0x1. The alert is a file, not yet a message.
 - A person approves the commentary before it goes out.
-  **Met:** the draft waits until a person runs approve_report.py.
+  **Met:** the draft waits until a person runs approve_report.py. Approving now
+  emails the report automatically (approve_report.py, deliver_report.py, n8n).
 - Each run's output is saved with its date, so earlier versions are kept.
   **Not fully met:** each week has its own dated file and every run is logged,
   but a new version of the same week (--force) replaces that week's earlier
   draft.
 
-Not yet delivered from the story itself: the approved report is not sent
-automatically.
+Every delivery is logged as sent, failed or unconfirmed. If n8n is off, the
+approval stays valid and one command resends the report. A week already sent is
+refused, so nobody gets it twice. Tested with n8n switched off on
+25 December 2026.
 
-Status: Done except delivery by email or Slack, planned for Week 3 with n8n
+Status: Done for email delivery (Week 3 Day 3). Alerts as messages to the
+analyst are planned for Week 3 Day 4. One criterion is not fully met: --force
+replaces that week's earlier draft.
 
 ## 6. IT lead: the API key never leaks
 As the IT lead, I want the API key kept out of the code, the chat and the repository, so that it cannot be stolen or misused.
