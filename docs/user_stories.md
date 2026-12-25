@@ -93,3 +93,14 @@ Acceptance criteria:
 - The key has an expiry date and a monthly spending limit.
 
 Status: Done (Week 2 Day 3)
+
+## 7. IT lead: the email password stays in n8n
+As the IT lead, I want the password that sends reports kept only inside n8n, so that it cannot leak through code, chat or the repository.
+
+Acceptance criteria:
+- The password is stored only in n8n's saved credentials.
+- It is an app password, separate from the real account password, and can be cancelled on its own.
+- No script or file in this repository contains it.
+- For a client, sending uses the company's own email system, not a personal account.
+
+Status: Done for the demo (Week 3 Day 2). The last point applies when a client project starts.
