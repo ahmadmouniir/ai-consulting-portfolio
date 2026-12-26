@@ -48,6 +48,9 @@ def main():
     approver = args.approver.strip()
     if not approver:
         refuse("the approver's name is empty.")
+    # The placeholder from the copied command, ignoring upper/lower case and extra spaces
+    if " ".join(approver.split()).lower() == "your name":
+        refuse('type your own name instead of "Your Name".')
 
     # Step 3: work out the file locations
     reports = FOLDER / "reports" / ("test" if args.test else "")

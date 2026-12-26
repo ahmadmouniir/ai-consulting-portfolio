@@ -9,6 +9,7 @@ Steps:
      - FAIL on a number, or still failing after the retry
                                  -> reports/alerts/<week start>_ALERT.md, no retry
   Every run adds one row to reports/pipeline_log.csv.
+  Then the analyst gets one Slack message (none if the week is already approved).
   If a step itself breaks, the pipeline stops and says which step and why.
 
 Run:
@@ -38,6 +39,7 @@ from pathlib import Path
 # (This import also gives the friendly message if a package is missing.)
 from generate_commentary import DEFAULT_MODEL, LOG_HEADER, ask_claude, calculate_cost
 from dotenv import load_dotenv
+from notify_analyst import notify
 
 # ============================================================
 # SETTINGS
@@ -74,6 +76,11 @@ def last_line(text):
     """Return the last non-empty line of some text."""
     lines = [line for line in text.splitlines() if line.strip()]
     return lines[-1] if lines else "(no message)"
+
+
+def approve_command(week_start, test):
+    """The command the analyst can copy from Slack to approve the draft."""
+    return f'python approve_report.py {week_start} --approver "Your Name"' + (" --test" if test else "")
 
 
 def run_script(script_name, *arguments):
@@ -208,6 +215,7 @@ def main():
 
     week_start = ""
     result = ""
+    slack_text = ""  # stays empty when there is nothing to tell the analyst
     retries = 0
     total_cost = 0.0
     cost_rows_before = len(read_cost_rows())
@@ -280,9 +288,15 @@ def main():
             draft_file.write_text(final_file.read_text(encoding="utf-8"), encoding="utf-8")
             result = "draft ready"
             print(f"\nDRAFT READY: {draft_file.relative_to(FOLDER)} is waiting for approval.")
-            if (alerts / f"{week_start}_ALERT.md").exists():
+            slack_text = (f"The report for week {week_start} passed the checks and is waiting for review.\n"
+                          f"Draft: {draft_file.relative_to(FOLDER).as_posix()}\n")
+            earlier_alert = alerts / f"{week_start}_ALERT.md"
+            if earlier_alert.exists():
                 print("Note: an earlier ALERT exists for this week. approve_report.py will refuse "
                       "until you have reviewed it and deleted the alert file yourself.")
+                slack_text += ("Review the earlier alert first, then delete the alert file: "
+                               f"{earlier_alert.relative_to(FOLDER).as_posix()}\n")
+            slack_text += f"To approve: `{approve_command(week_start, test_mode)}`"
 
         # 3c: FAIL -> alert, no (further) retry
         else:
@@ -311,14 +325,24 @@ def main():
             print(f"ALERT for the week starting {week_start}: {reason}")
             print(f"Details: {alert_file.relative_to(FOLDER)}")
             print("!" * 60)
+            slack_text = (f"ALERT: the report for week {week_start} was stopped.\n"
+                          f"Reason: {reason}\n"
+                          "Nothing was sent to the director.\n"
+                          f"Alert file: {alert_file.relative_to(FOLDER).as_posix()}")
 
     except StepFailed as error:
         result = f"stopped at {error.step}"
         print(f"\nSTOPPED. {error}")
+        # Only the step name goes to Slack, never the raw error text
+        slack_text = (f"The weekly report run failed at {error.step}.\n"
+                      "Details are in logs/scheduled_runs.log.")
     except Skipped as skip:
         reason, message = skip.args
         result = f"skipped: {reason}"  # total_cost is still 0: no AI call was made
         print(f"\nSKIPPED: {message}. No AI call made.")
+        if reason == "draft already waiting for approval":
+            slack_text = (f"Reminder: the draft for week {week_start} still needs review.\n"
+                          f"To approve: `{approve_command(week_start, test_mode)}`")
 
     # Always log the run, including stopped runs, because money may have been spent
     is_new_log = pipeline_log.stat().st_size == 0
@@ -329,6 +353,11 @@ def main():
         writer.writerow([datetime.now().strftime("%Y-%m-%d %H:%M:%S"), week_start, model,
                          result, retries, f"{total_cost:.6f}"])
     print(f"Logged in {pipeline_log.relative_to(FOLDER)}. Total cost of this run: ${total_cost:.6f}")
+
+    # Tell the analyst on Slack. notify() never raises an error, so the result above cannot change
+    if slack_text:
+        notify(("[TEST] " if test_mode else "") + slack_text)
+
     # A skip is a normal outcome (exit code 0), not an error
     if result != "draft ready" and not result.startswith("skipped"):
         sys.exit(1)

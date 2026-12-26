@@ -65,11 +65,13 @@ Acceptance criteria:
 - The full pipeline runs on a schedule without anyone starting it.
   **Met:** Windows Task Scheduler starts it every Monday at 7:00. The laptop
   must be on and awake; sending the email also needs Docker running.
+  A second scheduled task (check_last_run.py, Mondays at 7:30) checks that the
+  run started and finished, and sends a Slack message if it did not.
 - The AI step calls the model directly through an API (no manual step).
   **Met:** generate_commentary.py calls Claude Sonnet 5.5.
 - If the number check FAILS, the report is not sent and the analyst is alerted.
   **Met:** an alert file is written instead of a draft, and Task Scheduler
-  shows 0x1. The alert is a file, not yet a message.
+  shows 0x1. The analyst also gets a Slack message (notify_analyst.py, n8n).
 - A person approves the commentary before it goes out.
   **Met:** the draft waits until a person runs approve_report.py. Approving now
   emails the report automatically (approve_report.py, deliver_report.py, n8n).
@@ -83,8 +85,10 @@ approval stays valid and one command resends the report. A week already sent is
 refused, so nobody gets it twice. Tested with n8n switched off on
 25 December 2026.
 
-Status: Done for email delivery (Week 3 Day 3). Alerts as messages to the
-analyst are planned for Week 3 Day 4. One criterion is not fully met: --force
+Status: Done for email delivery (Week 3 Day 3). Slack alerts and the watchdog
+were added and tested on 26 December 2026 (Week 3 Day 4). Known limit: both
+send through n8n, so if n8n or Docker is off, the problem is only written to
+the logs on the laptop. One criterion is not fully met: --force
 replaces that week's earlier draft.
 
 ## 6. IT lead: the API key never leaks

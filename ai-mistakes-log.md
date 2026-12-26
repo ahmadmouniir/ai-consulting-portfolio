@@ -102,3 +102,9 @@ A record of mistakes the AI made during my work, and what I learned from each on
 - How it was caught: Task Scheduler showed 0xC000013A, and the log had a start but no finish.
 - Fix: the task now runs in the background.
 - Lesson: an unattended run must not depend on an open window.
+
+## Week 3 Day 4: a stopped run could not report itself
+- What happened: when the 21 December run was cut off, nobody was told, because a stopped program cannot send a message.
+- How it was caught: by reading the log afterwards, not by an alert.
+- Fix: a separate watchdog, check_last_run.py, checks every Monday at 7:30 that the run started and finished.
+- Lesson: something outside the process must check that it ran. No alert does not mean all is well.
